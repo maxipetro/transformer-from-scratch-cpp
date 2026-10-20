@@ -1,0 +1,158 @@
+#pragma once
+
+#include <vector>
+#include <random>
+#include <cassert>
+
+#include "parallel.h"
+
+// A tensor class optimised for GPU and CPU parallelization using C++20 features.
+
+struct Tensor 
+{
+    Tensor(const std::vector<int>& s) : shape(s) 
+    {
+        int total_size = 1;
+        for (int dim : s) total_size *= dim;
+
+        //the resizing will fill it with 0.
+        data.resize(total_size);
+    }
+
+    Tensor() = default;
+
+    int size() const { return data.size(); }
+    int cols() const { return shape.back(); }
+    int rows() const { return size()/cols(); }
+
+    void fill_normal(std::mt19937& gen, float mean = 0.0f, float stddev = 1.0f)
+    {
+        std::normal_distribution<float> dist(mean, stddev);
+        for (float& val : data) val = dist(gen);
+    }
+
+    std::vector<int> shape;
+
+    //We use a flat buffer with row-major indexing.
+    //for shape {A, B, C} we have (a,b,c) given by index = a*B*C + b*C + c
+    std::vector<float> data;
+};
+
+Tensor matmul(const Tensor& A, const Tensor& B)
+{   
+    const int Acols = A.cols();
+    const int Bcols = B.cols();
+
+    assert(B.rows() == Acols);
+
+    std::vector<int> out_shape = A.shape;   
+    out_shape.back() = B.cols();
+    
+    Tensor C(out_shape);
+
+
+    const int Ccols = C.cols();
+
+    const float* Ap = A.data.data();
+    const float* Bp = B.data.data();
+    float* Cp = C.data.data();
+
+    parallel_for(C.size(), [=] (int x) 
+    {
+        int i = x / Ccols;
+        int j = x % Ccols;
+        float sum = 0.0f;
+        
+        for (int k = 0; k < Acols; ++k)
+        {
+            sum += Ap[i * Acols + k] * Bp[k * Bcols + j];
+        }
+
+        Cp[x] = sum;
+    });
+
+    return C;
+}
+
+void add_inplace(Tensor& dst, const Tensor& src)
+{
+    assert(dst.size() == src.size());
+
+    const float* srcp = src.data.data();
+    float* dstp = dst.data.data();
+
+    parallel_for(dst.size(), [=](int i)
+    {
+        dstp[i] += srcp[i];
+    });
+}
+
+Tensor matmul_ta(const Tensor& A, const Tensor& B)
+{   
+    const int Arows = A.rows();
+    const int Acols = A.cols();
+    const int Bcols = B.cols();
+
+    assert(B.rows() == Arows);
+
+    Tensor C({Acols, Bcols});
+
+    const int Ccols = C.cols();
+
+    const float* Ap = A.data.data();
+    const float* Bp = B.data.data();
+    float* Cp = C.data.data();
+
+    parallel_for(C.size(), [=] (int x) 
+    {
+        int i = x / Ccols;
+        int j = x % Ccols;
+        float sum = 0.0f;
+        
+        for (int k = 0; k < Arows; ++k)
+        {
+            sum += Ap[k * Acols + i] * Bp[k * Bcols + j];
+        }
+
+        Cp[x] = sum;
+    });
+
+    return C;
+}
+
+Tensor matmul_tb(const Tensor& A, const Tensor& B)
+{  
+    const int Acols = A.cols();
+    const int Bcols = B.cols();
+
+    assert(B.cols() == Acols);
+
+    std::vector<int> out_shape = A.shape;   
+    out_shape.back() = B.rows();
+
+    Tensor C(out_shape);
+
+    const int Ccols = C.cols();
+
+    const float* Ap = A.data.data();
+    const float* Bp = B.data.data();
+    float* Cp = C.data.data();
+
+    parallel_for(C.size(), [=] (int x) 
+    {
+        int i = x / Ccols;
+        int j = x % Ccols;
+        float sum = 0.0f;
+        
+        for (int k = 0; k < Acols; ++k)
+        {
+            sum += Ap[i * Acols + k] * Bp[j * Bcols + k];
+        }
+
+        Cp[x] = sum;
+    });
+
+    return C;
+}
+
+
