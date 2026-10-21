@@ -2,6 +2,7 @@
 
 #include "tensor.h"
 #include "param.h"
+#include "activation.h"
 
 struct Layer
 {
@@ -84,3 +85,45 @@ struct LinearLayer : public Layer
     private:
         Tensor m_x; // store input for backward pass
 };
+
+
+struct GELULayer : public Layer
+{
+    Tensor forward(const Tensor& x) override
+    {
+        Tensor y  = Tensor(x.shape);
+
+        float* yp = y.data.data();
+        const float* xp = x.data.data();
+
+        parallel_for(x.size(), [=](int i)
+        {
+            yp[i] = GELU(xp[i]);
+        });
+
+        m_x = x;
+
+        return y;
+    }
+
+    Tensor backward(const Tensor& dy) override
+    {
+        Tensor dx = Tensor(dy.shape);
+
+        float* dxp = dx.data.data();
+        const float* dyp = dy.data.data();
+        const float* xp = m_x.data.data();
+
+        parallel_for(dy.size(), [=](int i)
+        {
+            dxp[i] = dyp[i] * dGELU(xp[i]);
+        });
+
+        return dx;
+    }
+
+    private:
+        Tensor m_x; // store input for backward pass
+};
+
+
