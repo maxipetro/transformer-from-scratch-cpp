@@ -31,6 +31,14 @@ struct Tensor
         for (float& val : data) val = dist(gen);
     }
 
+    void resize(const std::vector<int>& s)
+    {
+        shape = s;
+        int total_size = 1;
+        for (int dim : s) total_size *= dim;
+        data.resize(total_size);
+    }
+
     std::vector<int> shape;
 
     //We use a flat buffer with row-major indexing.
