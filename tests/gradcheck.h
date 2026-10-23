@@ -40,14 +40,14 @@ inline bool grad_check(Layer& layer, const std::vector<int>& in_shape, std::mt19
     // const float* yp = y.data.data();
     const float* dyp = dy.data.data();
 
-    // The loss function is L = Σ Y ⊙ dy (elementwise product, then sum)
+    // The scalar loss function is L = sum (Y ⊙ dy) (elementwise product, then sum)
     // double L = 0.0;
     // for (int i = 0; i < y.size(); ++i)
     // {
     //     L += yp[i] * dyp[i];
     // }
 
-    // Backward pass to compute gradients
+    // Backward pass to compute analyticalgradients
     Tensor dx = layer.backward(dy);
 
     // Find the maximum relative error between the analytical gradients and numerical gradients for each parameter and input element.

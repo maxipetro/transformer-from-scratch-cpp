@@ -20,3 +20,10 @@ void parallel_for(int n, F f)
     auto idx = std::views::iota(0, n);
     std::for_each(policy, idx.begin(), idx.end(), f);
 }
+
+template <class F>
+float parallel_sum(int n, F f) 
+{
+    auto idx = std::views::iota(0, n);
+    return std::transform_reduce(policy, idx.begin(), idx.end(), 0.0f, std::plus<>(), f);
+}
