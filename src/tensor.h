@@ -41,8 +41,9 @@ struct Tensor
 
     std::vector<int> shape;
 
-    //We use a flat buffer with row-major indexing.
-    //for shape {A, B, C} we have (a,b,c) given by index = a*B*C + b*C + c
+    // We use a flat buffer with row-major indexing.
+    // for shape {A, B, C} we have (a,b,c) given by index = a*B*C + b*C + c
+    // given index x we have a = x / (B*C), b = (x / C) % B, c = x % C
     std::vector<float> data;
 };
 

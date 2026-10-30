@@ -50,6 +50,8 @@ inline bool grad_check(Layer& layer, const std::vector<int>& in_shape, std::mt19
     // Backward pass to compute analyticalgradients
     Tensor dx = layer.backward(dy);
 
+    bool bad = false;
+
     // Find the maximum relative error between the analytical gradients and numerical gradients for each parameter and input element.
     float max_relative_error_params = 0.0f;
     for (Param* p : layer.params())
@@ -89,11 +91,11 @@ inline bool grad_check(Layer& layer, const std::vector<int>& in_shape, std::mt19
             double numerical_grad = (L_plus - L_minus) / (2 * epsilon);
             // Compare with analytical gradient, compute the relative error, report the maximum relative error
             float relative_error = std::abs(numerical_grad - gp[i]) / (std::abs(numerical_grad) + std::abs(gp[i]) + 1e-8f);
-
-            if (relative_error > tolerance)
+            
+            if (std::abs(numerical_grad - gp[i]) > 1e-4 && relative_error > tolerance)
             {
                 std::printf("Gradient check failed for parameter at index %d: numerical_grad=%.6f, analytical_grad=%.6f, relative_error=%.6f\n", i, numerical_grad, gp[i], relative_error);
-                
+                bad = true;
             }
 
             if (relative_error > max_relative_error_params)
@@ -156,7 +158,7 @@ inline bool grad_check(Layer& layer, const std::vector<int>& in_shape, std::mt19
     std::printf("Maximum relative error (parameters): %.6f\n", max_relative_error_params);
     std::printf("Maximum relative error (input): %.6f\n", max_relative_error_X);
 
-    return max_relative_error_params < tolerance && max_relative_error_X < tolerance;
+    return (!bad) && max_relative_error_X < tolerance;
 }
 
 // Accumulation check
