@@ -10,6 +10,15 @@ struct Layer
     virtual Tensor forward(const Tensor& x) = 0;
     virtual Tensor backward(const Tensor& dy) = 0;
     virtual std::vector<Param*> params() { return {};}
+    
+    virtual void zero_grad() 
+    {
+        for(Param* p : params())
+        {
+            p->zero_grad();
+        }
+    }
+
     virtual ~Layer() = default;
 };
 

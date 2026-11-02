@@ -12,7 +12,7 @@
 struct Embedding
 {   
     //V = vocabulary size, T_max = maximum sequence length, C = embedding dimension
-    Embedding(int vocab_size, int max_seq_len, int embedding_dim, std::mt19937& gen) : E({vocab_size, embedding_dim}), P({max_seq_len, embedding_dim})
+    Embedding(int V, int T_max, int C, std::mt19937& gen) : E({V, C}), P({T_max, C})
     {
         // initialize embeddings with normal distribution
         E.w.fill_normal(gen, 0.0f, 0.02f);
@@ -20,7 +20,7 @@ struct Embedding
     }
 
     // returns {B, T, C} shaped tensor of embeddings for the given token ids.
-    // ids is a vector of size B*T, where B is the batch size and T is the sequence length. Each element of ids is an integer in [0, vocab_size).
+    // ids is a vector of size B*T, where B is the batch size and T is the sequence length. Each element of ids is an integer in [0, V).
     Tensor forward(const std::vector<int>& ids, int B, int T)
     {
         assert(T <= P.w.rows()); // T <= T_max
@@ -29,7 +29,7 @@ struct Embedding
         
         for (int i = 0; i < (int)ids.size(); i++)
         {
-            assert(ids[i] < E.w.rows()); // every id in ids is less than vocab_size
+            assert(ids[i] < E.w.rows()); // every id in ids is less than V
             assert(ids[i] >= 0); // every id in ids is non-negative
         }
 
