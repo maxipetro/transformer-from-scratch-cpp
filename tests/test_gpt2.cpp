@@ -25,10 +25,9 @@ inline bool grad_check_gpt2(GPT2& gpt2, std::mt19937& gen, float epsilon = 1e-2f
     // random targets
     std::vector<int> targets = {1, 3, 0, 2, 3, 1, 4, 5};
 
-
     loss_value = loss.forward(gpt2.forward(ids, B, T), targets);
 
-    std::printf("Initial loss: %.6f\n", loss_value);
+    std::printf("Loss: %.6f\n", loss_value);
 
     //zero_grad the parameters
     gpt2.zero_grad();
@@ -88,6 +87,61 @@ inline bool grad_check_gpt2(GPT2& gpt2, std::mt19937& gen, float epsilon = 1e-2f
     return !bad;    
 }
 
+inline bool accumulation_check_gpt2(GPT2& gpt2)
+{
+    int B = 2;
+    int T = 4;
+
+    CrossEntropy loss;
+
+
+    // compute dlogits = loss.backward() once, call gpt2.backward(dlogits) twice without zero_grad in between, and confirm every gradient exactly doubles.
+
+    // random ids
+    std::vector<int> ids = {3, 1, 3, 3, 0, 1, 6, 3};
+
+    // random targets
+    std::vector<int> targets = {1, 3, 0, 2, 3, 1, 4, 5};
+
+    loss.forward(gpt2.forward(ids, B, T), targets);
+
+    // Zero_grad the parameters
+    for (Param* p : gpt2.params()) 
+    {
+        p->zero_grad();
+    }
+
+    auto dlogits = loss.backward(); // compute dlogits
+
+    auto ps = gpt2.params();
+
+    gpt2.backward(dlogits); // compute gradients once
+
+    // Store the gradients after the first backward pass
+    std::vector<Tensor> g1; 
+    for (Param* p : gpt2.params()) 
+        g1.push_back(p->g);
+
+    gpt2.backward(dlogits); // compute gradients once
+
+
+    // for every element of every parameter, compare p->g.data[j] with 2 * g1[k].data[j].
+    bool bad = false;
+    for (int k = 0; k < (int)ps.size(); ++k)
+        for (int j = 0; j < ps[k]->g.size(); ++j)
+        {
+            float expected = 2.0f * g1[k].data[j];
+            float actual = ps[k]->g.data[j];
+
+            if (std::abs(expected - actual) > 1e-6f * (std::abs(expected) + 1e-8f))
+            {
+                std::printf("Gradient accumulation check failed for param %d, element %d: expected=%.6f actual=%.6f\n",
+                k, j, expected, actual);
+                bad = true;
+            }
+        }
+    return !bad;
+}
 
 int main() 
 {
@@ -98,7 +152,56 @@ int main()
     int B = 2;
     int T = 4;
 
-    bool grad_check_passed = grad_check_gpt2(gpt2, gen,  1e-3f);
+    // V check 
+    CrossEntropy loss;
+
+    float loss_value = 0.0f;
+
+
+    // random ids
+    std::vector<int> ids = {3, 1, 3, 3, 0, 1, 6, 3};
+
+    // random targets
+    std::vector<int> targets = {1, 3, 0, 2, 3, 1, 4, 5};
+
+    loss_value = loss.forward(gpt2.forward(ids, B, T), targets);
+
+    // check that loss is about 1.95
+
+    if (std::abs(loss_value - std::log(7.0f)) > 0.1f)
+    {
+        std::printf("Loss check failed: loss=%.6f\n", loss_value);
+    }
+    else
+    {
+        std::printf("Loss check passed: loss=%.6f\n", loss_value);
+    }
+
+
+    // refill E and P, all Linear weights, and the LayerNorm parameters with std dev 0.3 to make every gradient large enough in gradient checking
+    gpt2.embedding.E.w.fill_normal(gen, 0.0f, 0.3f);
+    gpt2.embedding.P.w.fill_normal(gen, 0.0f, 0.3f);
+
+    gpt2.final_layernorm.gamma.w.fill_normal(gen, 1.0f, 0.3f);
+    gpt2.final_layernorm.beta.w.fill_normal(gen, 0.0f, 1.0f);
+
+    for(const auto& block : gpt2.blocks)
+    {
+        block->attention.Lq.w.w.fill_normal(gen, 0.0f, 0.3f);
+        block->attention.Lk.w.w.fill_normal(gen, 0.0f, 0.3f);
+        block->attention.Lv.w.w.fill_normal(gen, 0.0f, 0.3f);
+        block->attention.Lo.w.w.fill_normal(gen, 0.0f, 0.3f);
+
+        block->feedforward.L1.w.w.fill_normal(gen, 0.0f, 0.3f);
+        block->feedforward.L2.w.w.fill_normal(gen, 0.0f, 0.3f);
+
+        block->layernorm1.gamma.w.fill_normal(gen, 1.0f, 0.3f);
+        block->layernorm1.beta.w.fill_normal(gen, 0.0f, 1.0f);
+        block->layernorm2.gamma.w.fill_normal(gen, 1.0f, 0.3f);
+        block->layernorm2.beta.w.fill_normal(gen, 0.0f, 1.0f);
+    }
+
+    bool grad_check_passed = grad_check_gpt2(gpt2, gen,  1e-2f);
 
     if (grad_check_passed)
     {
@@ -108,5 +211,19 @@ int main()
     {
         std::printf("Gradient check failed for GPT2 model.\n");
     }
+
+    bool grad_accumulation_check_passed = accumulation_check_gpt2(gpt2);
+
+    if (grad_accumulation_check_passed)
+    {
+        std::printf("Gradient accumulation check passed for GPT2 model.\n");
+    }
+    else
+    {
+        std::printf("Gradient accumulation check failed for GPT2 model.\n");
+    }
+
+    // V check
+
 
 }
