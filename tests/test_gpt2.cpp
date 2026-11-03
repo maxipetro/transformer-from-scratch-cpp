@@ -225,5 +225,6 @@ int main()
 
     // V check
 
+    //return 1 if either check failed
     return !(grad_check_passed && grad_accumulation_check_passed);
 }
