@@ -5,12 +5,17 @@
 
 struct Param 
 {
-    Param(const std::vector<int>& shape) : w(shape), g(shape) {}
+    Param(const std::vector<int>& shape) : w(shape), g(shape) , m(shape), v(shape) {}
 
     // the weight, zero-initialized
     Tensor w;
     // its gradient, zero-initialized, same shape 
     Tensor g;
+
+    // first moment vector for AdamW
+    Tensor m;
+    // second moment vector for AdamW
+    Tensor v;
 
     void zero_grad()
     {
