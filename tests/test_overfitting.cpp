@@ -77,28 +77,22 @@ int main()
     std::printf("Generated sequence: ");
 
     // generate the next character in a loop
-    for (int i = 0; i < T - 1; ++i)
+    for (int i = 0; i < T; ++i)
     {
-        Tensor logits = gpt2.forward(prompt, 1, i+1); // {B=1, T=i, V}
+        Tensor logits = gpt2.forward(prompt, 1, i+1); // {B=1, T=i+1, V = 256, vocab size}
         
-        // get the predicted character by taking the argmax of the last row of logits
+        // get the last row of logits
         std::vector<float> last_row(logits.data.begin() + (i * V), logits.data.end());
 
         // take the argmax of last_row to get the predicted character id
+        // std::distance returns the index of whichever element std::max_element returns, which is the argmax
         int predicted_id = std::distance(last_row.data(), std::max_element(last_row.data(), last_row.data() + V));
+        
         prompt.push_back(predicted_id);
 
         // print the predicted character
         std::printf("%c", (char)predicted_id);
-
-        // new line
-        if (i == T - 2)
-            std::printf("\n");
     }
 
-
-
-    // Tensor logits = gpt2.forward(inputs, 1, T); // {B, T, V}
-
-
+    std::printf("\n");
 }
