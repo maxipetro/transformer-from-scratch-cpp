@@ -112,18 +112,20 @@ Tensor matmul_ta(const Tensor& A, const Tensor& B)
     const float* Bp = B.data.data();
     float* Cp = C.data.data();
 
-    parallel_for(C.size(), [=] (int x) 
+    parallel_for(Acols, [=] (int i) // one index per row
     {
-        int i = x / Ccols;
-        int j = x % Ccols;
-        float sum = 0.0f;
+        float* Cr = Cp + i * Ccols; // pointer to row i of C
         
         for (int k = 0; k < Arows; ++k)
         {
-            sum += Ap[k * Acols + i] * Bp[k * Bcols + j];
+            float a = Ap[ k * Acols + i]; // A[k, i]
+            const float* Br = Bp + k * Bcols; // pointer to row k of B
+            for(int j = 0; j < Bcols; ++j)
+            
+            {
+                Cr[j] += a * Br[j]; // C[i, j] += A[k, i] * B[k, j]
+            }
         }
-
-        Cp[x] = sum;
     });
 
     return C;
