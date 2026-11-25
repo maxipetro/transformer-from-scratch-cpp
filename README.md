@@ -8,6 +8,7 @@ My general view is that the best way to understand something is to actually buil
 
 There are many other great implementations of transformers in C++ out there, the biggest differences with this one are the following:
 - the code you will build actually runs on both the GPU and CPU, and the GPU code is written from scratch with hand written CUDA kernels
+- you will thus learn and understand the underlying mechanics of parelell GPU executions and kernels by actually writing them yourself
 - the repo conatins tests for each of the components. You will build the component and can easily run the tests to verify that your implementation is correct
 - everything in this repo is human-written and and the aim is to make it easily understandable by humans
 - the code has comments all over the place to explain what is going on and why
@@ -33,8 +34,8 @@ The tutorial itself won't contain any code snippets apart from declarations to m
 
 The tuorial is split into chapters. Each chapter will have a theory part and a practical part. The theory part will explain the underlying mechanics of the component we are building and the practical part will contain instructions for implementing the component in C++. The chapters can be accesed by clicking on the respective link and should be followed in order.
 
-- [Chapter 0: Toolchain and `stdpar`](tutorial/00-toolchain.md)
-- [Chapter 1: Tensors and matmul](tutorial/01-tensors.md)
+- [Chapter 0: Toolchain and GPU strategy (*stdpar*)](tutorial/00-toolchain.md)
+<!-- - [Chapter 1: Tensors and matmul](tutorial/01-tensors.md)
 - [Chapter 2: Backpropagation and testing](tutorial/02-backprop.md)
 - [Chapter 3: Nonlinearities and normalization](tutorial/03-nonlinearities.md)
 - [Chapter 4: Embeddings](tutorial/04-embeddings.md)
@@ -44,4 +45,4 @@ The tuorial is split into chapters. Each chapter will have a theory part and a p
 - [Chapter 8: Tokeniser](tutorial/08-tokeniser.md)
 - [Chapter 9: Data preparation](tutorial/09-data.md)
 - [Chapter 10: Generation](tutorial/10-generation.md)
-- [Chapter 11: Performance](tutorial/11-performance.md)
+- [Chapter 11: Performance](tutorial/11-performance.md) -->
