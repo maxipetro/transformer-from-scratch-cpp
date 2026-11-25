@@ -35,7 +35,7 @@ Tensor matmul_serial(const Tensor& A, const Tensor& B)
     return C;
 }
 
-Tensor transpose(const Tensor& A)
+Tensor transpose_serial(const Tensor& A)
 {
     const int Arows = A.rows();
     const int Acols = A.cols();
@@ -133,7 +133,7 @@ bool test_matmul_ta()
     for(int run = 0; run < 3; ++run) 
     {
         auto t0 = std::chrono::steady_clock::now();
-        C_serial = matmul_serial(transpose(A), B);
+        C_serial = matmul_serial(transpose_serial(A), B);
         auto t1 = std::chrono::steady_clock::now();
         double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
         std::printf("run %d: %.2f ms\n", run, ms);
@@ -175,7 +175,7 @@ bool test_matmul_tb()
     for(int run = 0; run < 3; ++run) 
     {
         auto t0 = std::chrono::steady_clock::now();
-        C_serial = matmul_serial(A, transpose(B));
+        C_serial = matmul_serial(A, transpose_serial(B));
         auto t1 = std::chrono::steady_clock::now();
         double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
         std::printf("run %d: %.2f ms\n", run, ms);
