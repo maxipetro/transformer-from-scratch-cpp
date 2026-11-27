@@ -35,8 +35,8 @@ The tutorial itself won't contain any code snippets apart from declarations to m
 The tuorial is split into chapters. Each chapter will have a theory part and a practical part. The theory part will explain the underlying mechanics of the component we are building and the practical part will contain instructions for implementing the component in C++. The chapters can be accesed by clicking on the respective link and should be followed in order.
 
 - [Chapter 0: Toolchain and GPU strategy (*stdpar*)](tutorial/00-toolchain.md)
-<!-- - [Chapter 1: Tensors and matmul](tutorial/01-tensors.md)
-- [Chapter 2: Backpropagation and testing](tutorial/02-backprop.md)
+- [Chapter 1: Tensors and matmul](tutorial/01-tensors.md)
+<!-- - [Chapter 2: Backpropagation and testing](tutorial/02-backprop.md)
 - [Chapter 3: Nonlinearities and normalization](tutorial/03-nonlinearities.md)
 - [Chapter 4: Embeddings](tutorial/04-embeddings.md)
 - [Chapter 5: Attention](tutorial/05-attention.md)
