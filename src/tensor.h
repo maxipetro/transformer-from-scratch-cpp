@@ -47,7 +47,7 @@ struct Tensor
     std::vector<float> data;
 };
 
-Tensor matmul(const Tensor& A, const Tensor& B)
+inline Tensor matmul(const Tensor& A, const Tensor& B)
 {   
     const int Acols = A.cols();
     const int Bcols = B.cols();
@@ -83,7 +83,7 @@ Tensor matmul(const Tensor& A, const Tensor& B)
     return C;
 }
 
-void add_inplace(Tensor& dst, const Tensor& src)
+inline void add_inplace(Tensor& dst, const Tensor& src)
 {
     assert(dst.size() == src.size());
 
@@ -125,7 +125,7 @@ inline Tensor transpose(const Tensor& A)
 // compile with -DUSE_GPU to use the GPU kernel, otherwise the CPU kernel will be used.
 #ifdef USE_GPU
     // element-wise versions: one index per output element
-    Tensor matmul_ta(const Tensor& A, const Tensor& B)
+    inline Tensor matmul_ta(const Tensor& A, const Tensor& B)
     {   
         const int Arows = A.rows();
         const int Acols = A.cols();
@@ -159,7 +159,7 @@ inline Tensor transpose(const Tensor& A)
     }
 #else
     // row-oriented versions: one index per output row
-    Tensor matmul_ta(const Tensor& A, const Tensor& B)
+    inline Tensor matmul_ta(const Tensor& A, const Tensor& B)
     {   
         const int Arows = A.rows();
         const int Acols = A.cols();
@@ -199,9 +199,9 @@ inline Tensor transpose(const Tensor& A)
 // the GPU kernel transposes B and then applies matmul, while the CPU kernel is row-oriented.
 // compile with -DUSE_GPU to use the GPU kernel, otherwise the CPU kernel will be used.
 #ifdef USE_GPU
-    Tensor matmul_tb(const Tensor& A, const Tensor& B) { return matmul(A, transpose(B)); }
+    inline Tensor matmul_tb(const Tensor& A, const Tensor& B) { return matmul(A, transpose(B)); }
 #else
-    Tensor matmul_tb(const Tensor& A, const Tensor& B)
+    inline Tensor matmul_tb(const Tensor& A, const Tensor& B)
     {  
         const int Acols = A.cols();
         const int Bcols = B.cols();
