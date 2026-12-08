@@ -124,7 +124,7 @@ int main()
     // save and construct a new model and optimizer, load the checkpoint,
     std::cout << "Saving checkpoint to tests/data/gpt2_load_save_test.bin..." << std::endl;
 
-    save_checkpoint("tests/data/gpt2_load_save_test.bin", gpt2, optimizer, 20);
+    save_checkpoint("tests/data/gpt2_load_save_test.bin", gpt2, optimizer, 20, loader);
 
 
     GPT2 gpt2_loaded(V, T_max, C, H, N, gen);
@@ -132,7 +132,7 @@ int main()
 
     std::cout << "Loading checkpoint from tests/data/gpt2_load_save_test.bin..." << std::endl;
 
-    int step = load_checkpoint("tests/data/gpt2_load_save_test.bin", gpt2_loaded, optimizer_loaded);
+    int step = load_checkpoint("tests/data/gpt2_load_save_test.bin", gpt2_loaded, optimizer_loaded, loader);
 
     std::cout << "Loaded checkpoint at step " << step << std::endl;
 
