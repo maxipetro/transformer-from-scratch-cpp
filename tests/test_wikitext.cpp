@@ -9,6 +9,7 @@
 #include <random>
 #include <cstddef>
 #include <chrono>
+#include <csignal>
 
 
 #include "tokeniser.h"
@@ -18,6 +19,9 @@
 #include "loss.h"
 #include "checkpoint.h"
 #include "train_utils.h"
+
+volatile std::sig_atomic_t stop_requested = 0;
+void on_sigint(int) { stop_requested = 1; }
 
 int main()
 {
@@ -50,13 +54,11 @@ int main()
     std::vector<int> ids;
     std::vector<int> targets;
 
-    // get a batch of data
-    loader.next_batch(B, T, ids, targets);
 
     // create a GPT2 model
     int V = 8192; // vocabulary size
-    int C = 256; // embedding size times H
-    int H = 4; // number of attention heads
+    int C = 384; // embedding size times H
+    int H = 6; // number of attention heads
     int N = 4; // number of transformer blocks
     int T_max = 128; // maximum sequence length
 
@@ -72,16 +74,17 @@ int main()
     auto start = std::chrono::high_resolution_clock::now();
 
     // learning rate schedule parameters
-    int warmup_steps = 500;
-    int max_steps = 12500;
+    int warmup_steps = 1000;
+    int max_steps = 30000;
     float max_lr = 1e-3f;
     float min_lr = 1e-4f;
     float weight_decay = 0.1f;
 
     AdamW optimizer(gpt2.params(), lr_at(0, warmup_steps, max_steps, max_lr, min_lr), 0.9f, 0.95f, 1e-8f, weight_decay);
 
-    // evaluate the model every 10 epochs
-    int eval_interval = 100;
+    // evaluate the model every 500 epochs, save every 100
+    int eval_interval = 500;
+    int save_interval = 100;
 
     int start_step = 0;
 
@@ -90,12 +93,16 @@ int main()
     if (checkpoint_file.good())
     {
         std::cout << "Loading checkpoint from tests/data/gpt2_wikitext.bin..." << std::endl;
-        start_step = load_checkpoint("tests/data/gpt2_wikitext.bin", gpt2, optimizer);
+        start_step = load_checkpoint("tests/data/gpt2_wikitext.bin", gpt2, optimizer, loader);
+        optimizer.lr = lr_at(start_step, warmup_steps, max_steps, max_lr, min_lr);
         std::cout << "Loaded checkpoint at step " << start_step << std::endl;
     }
 
     // sample generator for text generation, with a fixed seed for reproducibility
     std::mt19937 sample_gen(7);
+
+    // handle SIGINT to save checkpoint
+    std::signal(SIGINT, on_sigint);
 
     // training loop
     for(int step = start_step; step < max_steps; ++step)
@@ -103,7 +110,7 @@ int main()
         // report validation loss every eval_interval epochs
         if (step % eval_interval == 0)
         {
-            float val_loss = evaluate(gpt2, val_loader, B, T, 10, 42);
+            float val_loss = evaluate(gpt2, val_loader, B, T, 30, 42);
             std::printf("Step %d, Validation loss: %.6f\n", step, val_loss);
 
             // time elapsed since start
@@ -114,15 +121,18 @@ int main()
             // print current learning rate
             std::printf("Current learning rate: %.6f\n", optimizer.lr);
 
-            // save the model every eval_interval epochs
-            std::cout << "Saving checkpoint to tests/data/gpt2_wikitext.bin..." << std::endl;
-            save_checkpoint("tests/data/gpt2_wikitext.bin", gpt2, optimizer, step);
-
-            // generate the text "The history of " with 50 tokens, temperature 0.8, top_k 40
-            std::cout << "Generating text for promt: " << "The history of Austria" << std::endl;
-            std::string generated_text = generate(gpt2, tokeniser, "The history of Austria", 50, 0.8f, 40, sample_gen);
+            // generate the text "The cat is a" with 50 tokens, temperature 0.8, top_k 40
+            std::cout << "Generating text for promt: " << "The cat is a" << std::endl;
+            std::string generated_text = generate(gpt2, tokeniser, "The cat is a", 50, 0.8f, 40, sample_gen);
             std::cout << "Generated text: " << std::endl;
             std::cout << generated_text << std::endl;
+        }
+
+        // save checkpoint every save_interval epochs
+        if (step % save_interval == 0 && step > 0)
+        {
+            std::cout << "Saving checkpoint to tests/data/gpt2_wikitext.bin..." << std::endl;
+            save_checkpoint("tests/data/gpt2_wikitext.bin", gpt2, optimizer, step, loader);
         }
 
         float loss_value = 0.0f;
@@ -150,22 +160,28 @@ int main()
         // print gradient norm and loss
         std::printf("Step %d, Loss: %.6f, Gradient Norm: %.6f\n", step, loss_value, grad_norm);
 
+        if (stop_requested)
+        {
+            std::cout << "SIGINT received. Saving checkpoint and exiting..." << std::endl;
+            save_checkpoint("tests/data/gpt2_wikitext.bin", gpt2, optimizer, step+1, loader);
+            return 0;
+        }
     }
 
     std::cout << "Training completed." << std::endl;
 
-    float val_loss = evaluate(gpt2, val_loader, B, T, 10, 42);
+    float val_loss = evaluate(gpt2, val_loader, B, T, 30, 42);
     std::printf("Step %d, Validation loss: %.6f\n", max_steps, val_loss);
 
     // generate the text "The history of " with 50 tokens, temperature 0.8, top_k 40
-    std::cout << "Generating text for promt: " << "The history of " << std::endl;
-    std::string generated_text = generate(gpt2, tokeniser, "The history of ", 50, 0.8f, 40, sample_gen);
+    std::cout << "Generating text for promt: " << "The cat is a" << std::endl;
+    std::string generated_text = generate(gpt2, tokeniser, "The cat is a", 50, 0.8f, 40, sample_gen);
     std::cout << "Generated text: " << std::endl;
     std::cout << generated_text << std::endl;
     
     // save the model
     std::cout << "Saving checkpoint to tests/data/gpt2_wikitext.bin..." << std::endl;
-    save_checkpoint("tests/data/gpt2_wikitext.bin", gpt2, optimizer, max_steps);
+    save_checkpoint("tests/data/gpt2_wikitext.bin", gpt2, optimizer, max_steps, loader);
 
     return 0;
 }
