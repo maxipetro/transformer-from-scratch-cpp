@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="680" height="300" fill="#ffffff"/>
+  <text x="340" y="30" font-size="15" text-anchor="middle" fill="#222">Token "sat" (query) attends to itself and the earlier tokens (keys)</text>
+  <!-- lines: from query sat (x=400,y=220) to tokens at y=100 -->
+  <line x1="400" y1="215" x2="100" y2="115" stroke="#d9822b" stroke-width="2" opacity="0.35"/>
+  <line x1="400" y1="215" x2="250" y2="115" stroke="#d9822b" stroke-width="9" opacity="0.9"/>
+  <line x1="400" y1="215" x2="400" y2="115" stroke="#d9822b" stroke-width="4" opacity="0.6"/>
+  <line x1="550" y1="115" x2="550" y2="215" stroke="#bbbbbb" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- key row -->
+  <g font-size="15" text-anchor="middle">
+    <rect x="60" y="80" width="80" height="34" rx="6" fill="#eef2f7" stroke="#8a9bb0"/><text x="100" y="102" fill="#222">the</text>
+    <rect x="210" y="80" width="80" height="34" rx="6" fill="#eef2f7" stroke="#8a9bb0"/><text x="250" y="102" fill="#222">cat</text>
+    <rect x="360" y="80" width="80" height="34" rx="6" fill="#eef2f7" stroke="#8a9bb0"/><text x="400" y="102" fill="#222">sat</text>
+    <rect x="510" y="80" width="80" height="34" rx="6" fill="#f5f5f5" stroke="#cccccc"/><text x="550" y="102" fill="#999">on</text>
+    <text x="100" y="72" font-size="12" fill="#555">a = 0.10</text>
+    <text x="250" y="72" font-size="12" fill="#555">a = 0.65</text>
+    <text x="400" y="72" font-size="12" fill="#555">a = 0.25</text>
+    <text x="550" y="72" font-size="12" fill="#999">masked</text>
+  </g>
+  <!-- query -->
+  <rect x="360" y="215" width="80" height="34" rx="6" fill="#fdecd8" stroke="#d9822b" stroke-width="1.5"/>
+  <text x="400" y="237" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">sat</text>
+  <text x="340" y="282" font-size="13" text-anchor="middle" fill="#444">Line width = attention weight a(t,u). The weights over u ≤ t sum to 1; future tokens get weight 0.</text>
+</svg>

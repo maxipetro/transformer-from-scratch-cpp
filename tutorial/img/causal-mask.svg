@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="420" height="300" fill="#ffffff"/>
+  <text x="210" y="24" font-size="14" text-anchor="middle" fill="#222">Attention weights A for one sequence and one head (T = 5)</text>
+  <text x="250" y="50" font-size="12" text-anchor="middle" fill="#555">key position u →</text>
+  <text x="40" y="170" font-size="12" text-anchor="middle" fill="#555" transform="rotate(-90 40 170)">query position t →</text>
+  <g font-size="12" text-anchor="middle" fill="#555">
+    <text x="130" y="72">0</text><text x="190" y="72">1</text><text x="250" y="72">2</text><text x="310" y="72">3</text><text x="370" y="72">4</text>
+    <text x="85" y="104">0</text><text x="85" y="144">1</text><text x="85" y="184">2</text><text x="85" y="224">3</text><text x="85" y="264">4</text>
+  </g>
+  <g stroke="#ffffff" stroke-width="2">
+    <!-- row 0 -->
+    <rect x="100" y="80" width="60" height="40" fill="#d9822b"/>
+    <rect x="160" y="80" width="60" height="40" fill="#eeeeee"/><rect x="220" y="80" width="60" height="40" fill="#eeeeee"/><rect x="280" y="80" width="60" height="40" fill="#eeeeee"/><rect x="340" y="80" width="60" height="40" fill="#eeeeee"/>
+    <!-- row 1 -->
+    <rect x="100" y="120" width="60" height="40" fill="#efb77a"/><rect x="160" y="120" width="60" height="40" fill="#e49a4e"/>
+    <rect x="220" y="120" width="60" height="40" fill="#eeeeee"/><rect x="280" y="120" width="60" height="40" fill="#eeeeee"/><rect x="340" y="120" width="60" height="40" fill="#eeeeee"/>
+    <!-- row 2 -->
+    <rect x="100" y="160" width="60" height="40" fill="#f6d3ac"/><rect x="160" y="160" width="60" height="40" fill="#e49a4e"/><rect x="220" y="160" width="60" height="40" fill="#f3c592"/>
+    <rect x="280" y="160" width="60" height="40" fill="#eeeeee"/><rect x="340" y="160" width="60" height="40" fill="#eeeeee"/>
+    <!-- row 3 -->
+    <rect x="100" y="200" width="60" height="40" fill="#f9e2c8"/><rect x="160" y="200" width="60" height="40" fill="#f3c592"/><rect x="220" y="200" width="60" height="40" fill="#efb77a"/><rect x="280" y="200" width="60" height="40" fill="#f6d3ac"/>
+    <rect x="340" y="200" width="60" height="40" fill="#eeeeee"/>
+    <!-- row 4 -->
+    <rect x="100" y="240" width="60" height="40" fill="#f9e2c8"/><rect x="160" y="240" width="60" height="40" fill="#f6d3ac"/><rect x="220" y="240" width="60" height="40" fill="#f9e2c8"/><rect x="280" y="240" width="60" height="40" fill="#e49a4e"/><rect x="340" y="240" width="60" height="40" fill="#f6d3ac"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#222">
+    <text x="130" y="104">1</text>
+    <text x="190" y="104" fill="#999">0</text><text x="250" y="104" fill="#999">0</text><text x="310" y="104" fill="#999">0</text><text x="370" y="104" fill="#999">0</text>
+  </g>
+</svg>
