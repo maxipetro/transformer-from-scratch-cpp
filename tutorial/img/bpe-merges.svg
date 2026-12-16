@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="Helvetica, Arial, sans-serif">
+<rect width="680" height="300" fill="#ffffff"/>
+<text x="340" y="26" font-size="15" text-anchor="middle" fill="#222">BPE on "aaabdaaabac": each step merges the most frequent adjacent pair</text>
+<text x="30" y="73" font-size="13" fill="#444">start: bytes</text>
+<rect x="170" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="188" y="72" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="212" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="230" y="72" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="254" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="272" y="72" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="296" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="314" y="72" font-size="15" text-anchor="middle" fill="#222">b</text>
+<rect x="338" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="356" y="72" font-size="15" text-anchor="middle" fill="#222">d</text>
+<rect x="380" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="398" y="72" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="422" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="440" y="72" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="464" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="482" y="72" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="506" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="524" y="72" font-size="15" text-anchor="middle" fill="#222">b</text>
+<rect x="548" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="566" y="72" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="590" y="50" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="608" y="72" font-size="15" text-anchor="middle" fill="#222">c</text>
+<text x="30" y="133" font-size="13" fill="#444">merge aa → Z</text>
+<rect x="170" y="110" width="36" height="34" rx="5" fill="#fdecd8" stroke="#d9822b"/>
+<text x="188" y="132" font-size="15" text-anchor="middle" fill="#222">Z</text>
+<rect x="212" y="110" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="230" y="132" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="254" y="110" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="272" y="132" font-size="15" text-anchor="middle" fill="#222">b</text>
+<rect x="296" y="110" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="314" y="132" font-size="15" text-anchor="middle" fill="#222">d</text>
+<rect x="338" y="110" width="36" height="34" rx="5" fill="#fdecd8" stroke="#d9822b"/>
+<text x="356" y="132" font-size="15" text-anchor="middle" fill="#222">Z</text>
+<rect x="380" y="110" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="398" y="132" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="422" y="110" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="440" y="132" font-size="15" text-anchor="middle" fill="#222">b</text>
+<rect x="464" y="110" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="482" y="132" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="506" y="110" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="524" y="132" font-size="15" text-anchor="middle" fill="#222">c</text>
+<text x="30" y="193" font-size="13" fill="#444">merge ab → Y</text>
+<rect x="170" y="170" width="36" height="34" rx="5" fill="#fdecd8" stroke="#d9822b"/>
+<text x="188" y="192" font-size="15" text-anchor="middle" fill="#222">Z</text>
+<rect x="212" y="170" width="36" height="34" rx="5" fill="#fdecd8" stroke="#d9822b"/>
+<text x="230" y="192" font-size="15" text-anchor="middle" fill="#222">Y</text>
+<rect x="254" y="170" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="272" y="192" font-size="15" text-anchor="middle" fill="#222">d</text>
+<rect x="296" y="170" width="36" height="34" rx="5" fill="#fdecd8" stroke="#d9822b"/>
+<text x="314" y="192" font-size="15" text-anchor="middle" fill="#222">Z</text>
+<rect x="338" y="170" width="36" height="34" rx="5" fill="#fdecd8" stroke="#d9822b"/>
+<text x="356" y="192" font-size="15" text-anchor="middle" fill="#222">Y</text>
+<rect x="380" y="170" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="398" y="192" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="422" y="170" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="440" y="192" font-size="15" text-anchor="middle" fill="#222">c</text>
+<text x="30" y="253" font-size="13" fill="#444">merge ZY → X</text>
+<rect x="170" y="230" width="36" height="34" rx="5" fill="#fdecd8" stroke="#d9822b"/>
+<text x="188" y="252" font-size="15" text-anchor="middle" fill="#222">X</text>
+<rect x="212" y="230" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="230" y="252" font-size="15" text-anchor="middle" fill="#222">d</text>
+<rect x="254" y="230" width="36" height="34" rx="5" fill="#fdecd8" stroke="#d9822b"/>
+<text x="272" y="252" font-size="15" text-anchor="middle" fill="#222">X</text>
+<rect x="296" y="230" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="314" y="252" font-size="15" text-anchor="middle" fill="#222">a</text>
+<rect x="338" y="230" width="36" height="34" rx="5" fill="#eef2f7" stroke="#8a9bb0"/>
+<text x="356" y="252" font-size="15" text-anchor="middle" fill="#222">c</text>
+<text x="340" y="288" font-size="12" text-anchor="middle" fill="#555">Z = "aa", Y = "ab", X = Z + Y = "aaab". 11 tokens become 5, and the vocabulary grows by 3.</text>
+</svg>
